@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | KDD Helix Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <img src="logo.png" alt="Logo Helix Studio" class="logo">
+            <h2>Tunner Shop</h2>
+        </header>
+
+        <main>
+            <div class="admin-note">
+                <strong>Importante:</strong> Los datos se guardan en este navegador. Utiliza siempre el mismo equipo
+                para gestionar el evento.
+            </div>
+
+            <!-- Sección para añadir participantes -->
+            <section class="card">
+                <h3>Añadir Participante</h3>
+                <form id="addParticipantForm">
+                    <input type="text" id="pilotName" placeholder="Nombre del Piloto" required>
+                    <input type="text" id="carModel" placeholder="Modelo del Coche" required>
+                    <input type="text" id="licensePlate" placeholder="Matrícula" required>
+                    <button type="submit">Registrar Coche</button>
+                </form>
+            </section>
+
+            <!-- Columnas para Participantes y Ganadores -->
+            <div class="columns-container">
+                <!-- Columna de Participantes -->
+                <div class="column">
+                    <section class="card">
+                        <h3>Participantes Inscritos</h3>
+                        <div id="participantList" class="list-container">
+                            <!-- Los participantes se renderizan aquí -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Columna de Ganadores -->
+                <div class="column">
+                    <section class="card">
+                        <h3>🏆 Ganadores</h3>
+                        <div id="winnerList" class="list-container">
+                            <!-- Los ganadores se renderizan aquí -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Helix Studio | &copy; 2025 </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

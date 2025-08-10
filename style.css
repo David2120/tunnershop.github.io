@@ -1,0 +1,248 @@
+/* --- Paleta de Colores y Variables --- */
+:root {
+    --bg-color: #101010;
+    --card-color: #1A1A1A;
+    --border-color: #2A2A2A;
+    --accent-color: #00AEEF;
+    /* Un azul eléctrico y moderno */
+    --text-color: #EFEFEF;
+    --text-muted: #888;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+}
+
+/* --- Estilos Generales --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+}
+
+/* --- Encabezado y Logo --- */
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.logo {
+    max-width: 120px;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 10px var(--accent-color));
+    /* Efecto neón */
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* --- Tarjetas (Cards) y Secciones --- */
+.card {
+    background-color: var(--card-color);
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(0, 174, 239, 0.1);
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+/* --- Nota de Administrador --- */
+.admin-note {
+    background-color: rgba(0, 174, 239, 0.05);
+    border: 1px solid var(--accent-color);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* --- Formulario --- */
+#addParticipantForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+input[type="text"] {
+    padding: 12px 15px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+button[type="submit"] {
+    padding: 12px;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: #0095c7;
+    transform: translateY(-2px);
+}
+
+/* --- Columnas y Listas --- */
+.columns-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 900px) {
+    .columns-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* --- Items de Lista (Participante y Ganador) --- */
+.participant-item,
+.winner-item {
+    background-color: #222;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-left: 4px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.participant-item:hover {
+    transform: translateX(5px);
+    border-left-color: var(--accent-color);
+}
+
+.item-info strong {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.item-info span {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.item-actions button {
+    padding: 0.4rem 0.8rem;
+    margin-left: 0.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.2s ease;
+}
+
+.item-actions button:hover {
+    transform: scale(1.1);
+}
+
+.btn-prize {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-delete {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+/* Estilos específicos para ganadores */
+.winner-item {
+    border-left-width: 5px;
+}
+
+.winner-1 {
+    border-color: #ffd700;
+}
+
+.winner-2 {
+    border-color: #c0c0c0;
+}
+
+.winner-3 {
+    border-color: #cd7f32;
+}
+
+.winner-info .prize {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+}
+
+.winner-1 .prize {
+    color: #ffd700;
+}
+
+.winner-2 .prize {
+    color: #c0c0c0;
+}
+
+.winner-3 .prize {
+    color: #cd7f32;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
